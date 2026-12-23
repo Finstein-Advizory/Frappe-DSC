@@ -257,12 +257,18 @@ def create_signing_request(doc, rule):
 		"expected_signer_user": expected_signer,
 	})
 
-	# PRD §F8.1 — notify the expected signer by email so they don't miss the request
+	# PRD §F8.1 — notify the expected signer by email so they don't miss the request.
+	# Gated by DSC Settings "notify_signer_on_request" (default on). When the field is
+	# absent (feature not yet migrated) we treat it as on, preserving prior behaviour.
 	if expected_signer and expected_signer != "Administrator":
-		try:
-			_notify_signer(signing_request.name, doc, rule, expected_signer)
-		except Exception:
-			frappe.log_error(title="DSC: signer notification email failed")
+		notify_enabled = frappe.db.get_single_value("DSC Settings", "notify_signer_on_request")
+		if notify_enabled is None:
+			notify_enabled = 1
+		if notify_enabled:
+			try:
+				_notify_signer(signing_request.name, doc, rule, expected_signer)
+			except Exception:
+				frappe.log_error(title="DSC: signer notification email failed")
 
 		try:
 			_assign_signer_todo(signing_request.name, doc, expected_signer)

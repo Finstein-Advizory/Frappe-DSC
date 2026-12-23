@@ -10,6 +10,7 @@
   "column_break_general",
   "signing_timeout_seconds",
   "retention_years_for_requests",
+  "notify_signer_on_request",
   "agent_section",
   "agent_listen_port",
   "column_break_agent",
@@ -66,6 +67,13 @@
    "fieldtype": "Int",
    "label": "Retention Years for Requests",
    "description": "Signing requests older than this will be purged. Audit events are kept forever."
+  },
+  {
+   "default": "1",
+   "fieldname": "notify_signer_on_request",
+   "fieldtype": "Check",
+   "label": "Email Signer When Request Is Created",
+   "description": "Email the expected signer when a document starts awaiting their DSC signature. Turn this off to stop the 'Action required: sign ...' emails."
   },
   {
    "fieldname": "agent_section",
